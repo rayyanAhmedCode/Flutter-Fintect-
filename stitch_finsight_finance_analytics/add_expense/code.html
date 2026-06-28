@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinSight - Add Expense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f131e;
+            overflow: hidden;
+        }
+        .glass-panel {
+            background: rgba(38, 42, 54, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#353945",
+                      "primary-container": "#d5ee73",
+                      "on-tertiary-fixed": "#07006c",
+                      "surface-tint": "#b9d15a",
+                      "on-secondary-fixed-variant": "#404658",
+                      "surface-variant": "#313441",
+                      "on-surface-variant": "#c6c8b3",
+                      "background": "#0f131e",
+                      "primary-fixed": "#d5ee73",
+                      "on-tertiary": "#1000a9",
+                      "primary-fixed-dim": "#b9d15a",
+                      "secondary-fixed": "#dce2f7",
+                      "on-surface": "#dfe2f2",
+                      "on-secondary": "#2a3040",
+                      "inverse-on-surface": "#2c303c",
+                      "on-error": "#690005",
+                      "tertiary-container": "#e1e0ff",
+                      "surface-container-highest": "#313441",
+                      "surface": "#0f131e",
+                      "on-primary-fixed": "#181e00",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "surface-container-high": "#262a36",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "tertiary-fixed": "#e1e0ff",
+                      "secondary": "#c0c6db",
+                      "on-primary-fixed-variant": "#3f4c00",
+                      "on-primary": "#2b3400",
+                      "error-container": "#93000a",
+                      "on-background": "#dfe2f2",
+                      "on-secondary-container": "#afb5c9",
+                      "surface-container-low": "#171b27",
+                      "outline-variant": "#464838",
+                      "surface-dim": "#0f131e",
+                      "on-primary-container": "#5a6c00",
+                      "outline": "#90927f",
+                      "error": "#ffb4ab",
+                      "secondary-fixed-dim": "#c0c6db",
+                      "primary": "#ffffff",
+                      "on-tertiary-container": "#4f51dd",
+                      "secondary-container": "#404658",
+                      "inverse-primary": "#546500",
+                      "on-secondary-fixed": "#151b2b",
+                      "surface-container-lowest": "#0a0e19",
+                      "tertiary": "#ffffff",
+                      "on-error-container": "#ffdad6",
+                      "surface-container": "#1b1f2b",
+                      "inverse-surface": "#dfe2f2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "24px",
+                      "stack-gap": "16px",
+                      "gutter": "12px",
+                      "container-padding": "20px"
+              },
+              "fontFamily": {
+                      "display-price": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "display-price": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background">
+<!-- Background Dashboard (Dimmed & Blurred) -->
+<main class="fixed inset-0 z-0 opacity-20 scale-105 pointer-events-none filter blur-md">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User" data-alt="A professional studio portrait of a young male executive with a warm smile, wearing a dark blazer. The lighting is soft and cinematic, with a clean architectural background. The overall aesthetic is high-end, modern, and trustworthy, perfectly matching the premium financial interface's dark mode and sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYc-F6TxgiM362racAnlEUPOH1NUrOFCaKm62CE7zIiee5Aq66cCW0Gl3_T-8c3nOaa-wXiwayDIpB-AC9qzCtiiMj6hanVa2a0NCrSuxcjzDDqLSWjYN_PQGCbqnmYqWECGh-kuQGVzxZLs07TdIbwOF6JS49Pp_Nq_O16_sYGW7kroN053HNUrztWyFA7Jf7thhvdYMOPFWef2NwHl3RyVmlaZs8NbaJkTPHAYKcC1xMTdp6cQdICg9dr3TWqeStT8_gdmkEpygg"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Hello Rayyan</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Sept 24, 2024</span>
+</div>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary-fixed">FinSight</span>
+<div class="flex gap-4">
+<div class="w-10 h-10 flex items-center justify-center rounded-full glass-panel">
+<span class="material-symbols-outlined text-on-surface">search</span>
+</div>
+<div class="w-10 h-10 flex items-center justify-center rounded-full glass-panel">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</div>
+</div>
+</header>
+<div class="pt-24 px-5 space-y-6">
+<!-- Total Balance Card -->
+<div class="bg-primary-fixed p-6 rounded-3xl text-on-primary-fixed shadow-2xl">
+<span class="font-label-md text-label-md opacity-70 uppercase tracking-widest">Total Balance</span>
+<h1 class="font-display-price text-display-price mt-2">$24,560.00</h1>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-sm text-label-sm">+12.5% from last month</span>
+</div>
+</div>
+<!-- Bento Grid Preview -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-panel p-4 rounded-3xl border border-white/5 h-32"></div>
+<div class="glass-panel p-4 rounded-3xl border border-white/5 h-32"></div>
+<div class="col-span-2 glass-panel p-4 rounded-3xl border border-white/5 h-48"></div>
+</div>
+</div>
+</main>
+<!-- Overlay Backdrop -->
+<div class="fixed inset-0 bg-background/60 backdrop-blur-sm z-40"></div>
+<!-- Add Expense Drawer/Card -->
+<div class="fixed bottom-0 inset-x-0 z-50 transform transition-transform duration-500 ease-out sm:relative sm:flex sm:items-center sm:justify-center sm:min-h-screen">
+<div class="glass-panel w-full sm:max-w-md mx-auto rounded-t-[40px] sm:rounded-[40px] border border-white/10 shadow-2xl overflow-hidden pb-10 sm:pb-6 animate-slide-up">
+<!-- Handle for mobile -->
+<div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto mt-4 mb-2 sm:hidden"></div>
+<div class="px-6 pt-4 pb-2 flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Add Expense</h2>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest/50 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface">close</span>
+</button>
+</div>
+<form class="px-6 space-y-6 mt-4">
+<!-- Amount Input -->
+<div class="text-center py-6">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">How much did you spend?</span>
+<div class="flex items-center justify-center gap-2 text-primary-fixed">
+<span class="font-display-price text-display-price opacity-70">$</span>
+<input autofocus="" class="bg-transparent border-none focus:ring-0 p-0 font-display-price text-display-price text-center w-full max-w-[240px] placeholder-primary-fixed/30 text-primary-fixed selection:bg-primary-fixed/20" step="0.01" type="number" value="0.00"/>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Category Selection -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Category</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-low/80 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-on-surface font-body-md appearance-none focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none">
+<option value="dining">Dining &amp; Drinks</option>
+<option value="transport">Transport</option>
+<option value="shopping">Shopping</option>
+<option value="entertainment">Entertainment</option>
+<option value="bills">Utility Bills</option>
+</select>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary-fixed">restaurant</span>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Row: Date & Method -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low/80 border border-white/10 rounded-2xl py-4 px-4 text-on-surface font-label-md focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none" type="date" value="2024-09-24"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Method</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low/80 border border-white/10 rounded-2xl py-4 px-4 text-on-surface font-label-md appearance-none focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none">
+<option value="chase">Chase (..4902)</option>
+<option value="wells">Wells Fargo</option>
+<option value="cash">Cash</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Notes & Receipt Row -->
+<div class="flex gap-4">
+<div class="flex-grow space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Notes (Optional)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low/80 border border-white/10 rounded-2xl py-4 px-4 text-on-surface font-body-md placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none" placeholder="Lunch at The Bistro" type="text"/>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<button class="w-[58px] h-[58px] flex items-center justify-center rounded-2xl bg-surface-container-high border border-white/10 hover:bg-surface-bright transition-colors group" type="button">
+<span class="material-symbols-outlined text-primary-fixed group-active:scale-90 transition-transform">receipt_long</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary-fixed py-5 rounded-2xl font-label-md text-label-md text-on-primary-fixed font-bold shadow-[0_10px_30px_-5px_rgba(213,238,115,0.4)] hover:shadow-[0_15px_35px_-5px_rgba(213,238,115,0.6)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-8" type="submit">
+<span>Save Expense</span>
+<span class="material-symbols-outlined fill-icon">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Bottom Navigation Shell (Consistent with Shared Component) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8 pointer-events-none">
+<div class="flex justify-around items-center w-full max-w-sm pointer-events-auto bg-surface-container-high/60 backdrop-blur-2xl border border-white/10 rounded-full h-16 shadow-2xl">
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="bg-primary-fixed text-on-primary-fixed rounded-full p-3 shadow-[0_0_15px_rgba(213,238,115,0.5)] scale-110">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<script>
+        // Micro-interaction for input amount
+        const amountInput = document.querySelector('input[type="number"]');
+        if(amountInput) {
+            amountInput.addEventListener('input', function() {
+                // Resize font if value gets too long
+                const len = this.value.length;
+                if(len > 6) {
+                    this.style.fontSize = '32px';
+                } else {
+                    this.style.fontSize = '40px';
+                }
+            });
+        }
+
+        // Close button logic (simulation)
+        document.querySelector('button.w-10.h-10').addEventListener('click', () => {
+            document.querySelector('.animate-slide-up').style.transform = 'translateY(100%)';
+            setTimeout(() => {
+                window.history.back();
+            }, 300);
+        });
+    </script>
+<style>
+        @keyframes slide-up {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Responsive adjustments for the card in desktop */
+        @media (min-width: 640px) {
+            .animate-slide-up {
+                animation: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+            @keyframes scale-in {
+                from { transform: scale(0.9) translateY(20px); opacity: 0; }
+                to { transform: scale(1) translateY(0); opacity: 1; }
+            }
+        }
+    </style>
+</body></html>

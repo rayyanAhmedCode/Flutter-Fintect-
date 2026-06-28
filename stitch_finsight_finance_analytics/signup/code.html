@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join FinSight | Secure Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f131e;
+            color: #dfe2f2;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(27, 31, 43, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neon-glow:focus-within {
+            box-shadow: 0 0 15px rgba(213, 238, 115, 0.3);
+            border-color: #d5ee73;
+        }
+        .step-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 8s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#353945",
+                      "primary-container": "#d5ee73",
+                      "on-tertiary-fixed": "#07006c",
+                      "surface-tint": "#b9d15a",
+                      "on-secondary-fixed-variant": "#404658",
+                      "surface-variant": "#313441",
+                      "on-surface-variant": "#c6c8b3",
+                      "background": "#0f131e",
+                      "primary-fixed": "#d5ee73",
+                      "on-tertiary": "#1000a9",
+                      "primary-fixed-dim": "#b9d15a",
+                      "secondary-fixed": "#dce2f7",
+                      "on-surface": "#dfe2f2",
+                      "on-secondary": "#2a3040",
+                      "inverse-on-surface": "#2c303c",
+                      "on-error": "#690005",
+                      "tertiary-container": "#e1e0ff",
+                      "surface-container-highest": "#313441",
+                      "surface": "#0f131e",
+                      "on-primary-fixed": "#181e00",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "surface-container-high": "#262a36",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "tertiary-fixed": "#e1e0ff",
+                      "secondary": "#c0c6db",
+                      "on-primary-fixed-variant": "#3f4c00",
+                      "on-primary": "#2b3400",
+                      "error-container": "#93000a",
+                      "on-background": "#dfe2f2",
+                      "on-secondary-container": "#afb5c9",
+                      "surface-container-low": "#171b27",
+                      "outline-variant": "#464838",
+                      "surface-dim": "#0f131e",
+                      "on-primary-container": "#5a6c00",
+                      "outline": "#90927f",
+                      "error": "#ffb4ab",
+                      "secondary-fixed-dim": "#c0c6db",
+                      "primary": "#ffffff",
+                      "on-tertiary-container": "#4f51dd",
+                      "secondary-container": "#404658",
+                      "inverse-primary": "#546500",
+                      "on-secondary-fixed": "#151b2b",
+                      "surface-container-lowest": "#0a0e19",
+                      "tertiary": "#ffffff",
+                      "on-error-container": "#ffdad6",
+                      "surface-container": "#1b1f2b",
+                      "inverse-surface": "#dfe2f2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "24px",
+                      "stack-gap": "16px",
+                      "gutter": "12px",
+                      "container-padding": "20px"
+              },
+              "fontFamily": {
+                      "display-price": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "display-price": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center p-container-padding overflow-hidden">
+<!-- Decorative Elements -->
+<div class="fixed top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary-fixed/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-on-tertiary-container/10 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Onboarding Container -->
+<main class="w-full max-w-lg z-10">
+<!-- Logo & Brand -->
+<div class="flex flex-col items-center mb-10">
+<div class="w-14 h-14 bg-primary-fixed rounded-xl flex items-center justify-center shadow-[0_0_30px_rgba(213,238,115,0.4)] mb-4">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl font-bold">insights</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">FinSight</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Elevate your financial perspective</p>
+</div>
+<!-- Progress Indicator -->
+<div class="flex justify-between items-center mb-8 px-2">
+<div class="flex space-x-2 w-full">
+<div class="h-1.5 flex-1 bg-primary-fixed rounded-full transition-all duration-500" id="bar-1"></div>
+<div class="h-1.5 flex-1 bg-surface-container-high rounded-full transition-all duration-500" id="bar-2"></div>
+<div class="h-1.5 flex-1 bg-surface-container-high rounded-full transition-all duration-500" id="bar-3"></div>
+</div>
+</div>
+<!-- Multi-Step Form -->
+<form class="relative" id="signupForm">
+<!-- Step 1: Basic Identity -->
+<div class="step-transition" id="step1">
+<div class="glass-panel p-8 rounded-3xl space-y-stack-gap">
+<h2 class="font-headline-md text-headline-md text-primary mb-2">Create your account</h2>
+<p class="font-body-md text-body-md text-secondary mb-6">Let's start with the basics.</p>
+<div class="space-y-4">
+<div class="neon-glow group transition-all">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5 ml-1">Full Name</label>
+<input class="w-full bg-surface-container-low border border-white/5 rounded-xl py-4 px-5 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-1 focus:ring-primary-fixed transition-all" placeholder="Rayyan Smith" type="text"/>
+</div>
+<div class="neon-glow group transition-all">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5 ml-1">Email Address</label>
+<input class="w-full bg-surface-container-low border border-white/5 rounded-xl py-4 px-5 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-1 focus:ring-primary-fixed transition-all" placeholder="rayyan@finsight.com" type="email"/>
+</div>
+</div>
+<button class="w-full py-4 bg-primary-fixed text-on-primary-fixed font-label-md text-label-md rounded-xl font-bold shadow-[0_10px_25px_-5px_rgba(213,238,115,0.4)] active:scale-95 transition-all mt-4" onclick="nextStep(2)" type="button">
+                        Continue
+                    </button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-4">
+                        Already have an account? <a class="text-primary-fixed hover:underline" href="#">Log in</a>
+</p>
+</div>
+</div>
+<!-- Step 2: Security -->
+<div class="step-transition hidden opacity-0 translate-x-8" id="step2">
+<div class="glass-panel p-8 rounded-3xl space-y-stack-gap">
+<button class="flex items-center text-primary-fixed font-label-sm text-label-sm mb-4" onclick="nextStep(1)" type="button">
+<span class="material-symbols-outlined text-sm mr-1">arrow_back</span> Back
+                    </button>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">Secure your vault</h2>
+<p class="font-body-md text-body-md text-secondary mb-6">Choose a strong password.</p>
+<div class="space-y-4">
+<div class="neon-glow transition-all">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5 ml-1">Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-white/5 rounded-xl py-4 px-5 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-1 focus:ring-primary-fixed transition-all" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50 cursor-pointer">visibility</span>
+</div>
+</div>
+<div class="neon-glow transition-all">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5 ml-1">Confirm Password</label>
+<input class="w-full bg-surface-container-low border border-white/5 rounded-xl py-4 px-5 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-1 focus:ring-primary-fixed transition-all" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<button class="w-full py-4 bg-primary-fixed text-on-primary-fixed font-label-md text-label-md rounded-xl font-bold shadow-[0_10px_25px_-5px_rgba(213,238,115,0.4)] active:scale-95 transition-all mt-4" onclick="nextStep(3)" type="button">
+                        Continue
+                    </button>
+</div>
+</div>
+<!-- Step 3: Financial Profile -->
+<div class="step-transition hidden opacity-0 translate-x-8" id="step3">
+<div class="glass-panel p-8 rounded-3xl space-y-stack-gap">
+<button class="flex items-center text-primary-fixed font-label-sm text-label-sm mb-4" onclick="nextStep(2)" type="button">
+<span class="material-symbols-outlined text-sm mr-1">arrow_back</span> Back
+                    </button>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">Personalize your feed</h2>
+<p class="font-body-md text-body-md text-secondary mb-6">Help us tailor your financial insights.</p>
+<div class="space-y-4">
+<div class="neon-glow transition-all">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5 ml-1">Estimated Monthly Income</label>
+<div class="relative">
+<span class="absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant/60 font-label-md">$</span>
+<input class="w-full bg-surface-container-low border border-white/5 rounded-xl py-4 pl-10 pr-5 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-1 focus:ring-primary-fixed transition-all" placeholder="5,000" type="number"/>
+</div>
+</div>
+<div class="neon-glow transition-all">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5 ml-1">Primary Financial Goal</label>
+<select class="w-full bg-surface-container-low border border-white/5 rounded-xl py-4 px-5 text-on-surface appearance-none focus:outline-none focus:ring-1 focus:ring-primary-fixed transition-all">
+<option disabled="" selected="" value="">Select a goal</option>
+<option value="savings">Build Savings</option>
+<option value="investing">Smart Investing</option>
+<option value="debt">Debt Reduction</option>
+<option value="property">Home Ownership</option>
+<option value="retirement">Early Retirement</option>
+</select>
+</div>
+</div>
+<button class="w-full py-5 bg-primary-fixed text-on-primary-fixed font-headline-md text-headline-md rounded-xl font-bold shadow-[0_15px_30px_-8px_rgba(213,238,115,0.5)] active:scale-95 transition-all mt-6 uppercase tracking-wider" onclick="completeOnboarding()" type="button">
+                        Create Account
+                    </button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant/60 mt-4 leading-relaxed">
+                        By creating an account, you agree to our <br/>
+<span class="text-secondary hover:text-primary cursor-pointer underline">Terms of Service</span> and <span class="text-secondary hover:text-primary cursor-pointer underline">Privacy Policy</span>.
+                    </p>
+</div>
+</div>
+<!-- Success State (Hidden initially) -->
+<div class="step-transition hidden opacity-0 scale-90" id="success">
+<div class="glass-panel p-10 rounded-3xl text-center space-y-6">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(213,238,115,0.5)] animate-bounce">
+<span class="material-symbols-outlined text-4xl text-on-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Welcome, Rayyan!</h2>
+<p class="font-body-md text-body-md text-secondary mt-2">Your financial journey with FinSight begins now. We're setting up your dashboard.</p>
+</div>
+<div class="pt-4">
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed animate-[loading_2s_ease-in-out_infinite]" style="width: 30%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-primary-fixed mt-3">Redirecting to Dashboard...</p>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Floating Background Card -->
+<div class="fixed top-[20%] left-[-10%] opacity-20 pointer-events-none animate-float hidden md:block">
+<div class="w-72 h-44 glass-panel rounded-2xl p-6 border-white/10 rotate-[-12deg]">
+<div class="flex justify-between items-start mb-8">
+<div class="w-10 h-10 bg-white/10 rounded-lg"></div>
+<span class="material-symbols-outlined text-on-surface-variant">contactless</span>
+</div>
+<div class="space-y-2">
+<div class="h-2 w-32 bg-white/10 rounded"></div>
+<div class="h-2 w-20 bg-white/5 rounded"></div>
+</div>
+</div>
+</div>
+<script>
+        function nextStep(step) {
+            const steps = [1, 2, 3];
+            const bars = ['bar-1', 'bar-2', 'bar-3'];
+            
+            steps.forEach(s => {
+                const el = document.getElementById(`step${s}`);
+                if (s === step) {
+                    el.classList.remove('hidden');
+                    setTimeout(() => {
+                        el.classList.remove('opacity-0', 'translate-x-8', '-translate-x-8');
+                        el.classList.add('opacity-100', 'translate-x-0');
+                    }, 50);
+                } else {
+                    el.classList.add('opacity-0', s < step ? '-translate-x-8' : 'translate-x-8');
+                    setTimeout(() => el.classList.add('hidden'), 400);
+                }
+            });
+
+            // Update Progress Bars
+            bars.forEach((b, idx) => {
+                const bar = document.getElementById(b);
+                if (idx < step) {
+                    bar.classList.replace('bg-surface-container-high', 'bg-primary-fixed');
+                } else {
+                    bar.classList.replace('bg-primary-fixed', 'bg-surface-container-high');
+                }
+            });
+        }
+
+        function completeOnboarding() {
+            const currentStep = document.getElementById('step3');
+            const success = document.getElementById('success');
+            const barsContainer = document.querySelector('.flex.justify-between.items-center.mb-8');
+            const brandHeader = document.querySelector('.flex.flex-col.items-center.mb-10');
+
+            currentStep.classList.add('opacity-0', 'scale-95');
+            barsContainer.classList.add('opacity-0');
+            brandHeader.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                currentStep.classList.add('hidden');
+                barsContainer.classList.add('hidden');
+                brandHeader.classList.add('hidden');
+                
+                success.classList.remove('hidden');
+                setTimeout(() => {
+                    success.classList.remove('opacity-0', 'scale-90');
+                    success.classList.add('opacity-100', 'scale-100');
+                }, 50);
+            }, 400);
+
+            // Mock redirection
+            setTimeout(() => {
+                // In a real app: window.location.href = '/dashboard';
+                console.log('Redirecting to dashboard...');
+            }, 3500);
+        }
+
+        // Handle visual password toggle logic
+        document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+            if (icon.innerText === 'visibility') {
+                icon.addEventListener('click', function() {
+                    const input = this.previousElementSibling;
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        this.innerText = 'visibility_off';
+                    } else {
+                        input.type = 'password';
+                        this.innerText = 'visibility';
+                    }
+                });
+            }
+        });
+    </script>
+<style>
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-loading {
+            animation: loading 2s ease-in-out infinite;
+        }
+    </style>
+</body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f131e;
+            color: #dfe2f2;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(38, 42, 54, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .swipe-active {
+            transform: translateX(-80px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#353945",
+                        "primary-container": "#d5ee73",
+                        "on-tertiary-fixed": "#07006c",
+                        "surface-tint": "#b9d15a",
+                        "on-secondary-fixed-variant": "#404658",
+                        "surface-variant": "#313441",
+                        "on-surface-variant": "#c6c8b3",
+                        "background": "#0f131e",
+                        "primary-fixed": "#d5ee73",
+                        "on-tertiary": "#1000a9",
+                        "primary-fixed-dim": "#b9d15a",
+                        "secondary-fixed": "#dce2f7",
+                        "on-surface": "#dfe2f2",
+                        "on-secondary": "#2a3040",
+                        "inverse-on-surface": "#2c303c",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e1e0ff",
+                        "surface-container-highest": "#313441",
+                        "surface": "#0f131e",
+                        "on-primary-fixed": "#181e00",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container-high": "#262a36",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed": "#e1e0ff",
+                        "secondary": "#c0c6db",
+                        "on-primary-fixed-variant": "#3f4c00",
+                        "on-primary": "#2b3400",
+                        "error-container": "#93000a",
+                        "on-background": "#dfe2f2",
+                        "on-secondary-container": "#afb5c9",
+                        "surface-container-low": "#171b27",
+                        "outline-variant": "#464838",
+                        "surface-dim": "#0f131e",
+                        "on-primary-container": "#5a6c00",
+                        "outline": "#90927f",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "primary": "#ffffff",
+                        "on-tertiary-container": "#4f51dd",
+                        "secondary-container": "#404658",
+                        "inverse-primary": "#546500",
+                        "on-secondary-fixed": "#151b2b",
+                        "surface-container-lowest": "#0a0e19",
+                        "tertiary": "#ffffff",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#1b1f2b",
+                        "inverse-surface": "#dfe2f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "24px",
+                        "stack-gap": "16px",
+                        "gutter": "12px",
+                        "container-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "display-price": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-price": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary-fixed/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a young man with a confident expression, set against a dark architectural background. The lighting is dramatic and moody, utilizing cool blue and sharp lime-green rim lighting to match a high-end fintech aesthetic. The image is crisp, modern, and exudes a sense of technological sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGfNlkmOlCbnK9d1Ywyb9qcFSCVtlpU9EUGy2aTH0y9oOw2adh52ZVaNGz6YObYrrgdJaJSgkLx0dm-7vrhcZl6XLUpVHuWGXHiIaDFnMU0dKO9jWLzSpnur_dEoI7F6yQ8bIPmexMBtKMQ6slURA8eNbfu4jUf12-w3UYqWjmIBTxhYifP2HlEACgKVlM8OsMBe1QPBNBFwzdkZ2Yx3D22QMIInzm-0YiBnHVH3tlEqfBkPb0mqee2hrhoinhbTLXDLxgc8Wrcm-l"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed">FinSight</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="mt-20 px-container-padding space-y-section-gap">
+<!-- Search & Filter Section -->
+<section class="space-y-stack-gap">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container-high border-none rounded-2xl text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary-fixed/30 transition-all" placeholder="Search transactions..." type="text"/>
+</div>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<button class="px-5 py-2.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md whitespace-nowrap">All</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md whitespace-nowrap hover:bg-surface-bright transition-colors border border-white/5">Shopping</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md whitespace-nowrap hover:bg-surface-bright transition-colors border border-white/5">Transport</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md whitespace-nowrap hover:bg-surface-bright transition-colors border border-white/5">Food</button>
+</div>
+</section>
+<!-- Transaction List -->
+<section class="space-y-8">
+<!-- Group: Today -->
+<div class="space-y-stack-gap">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest px-1">Today, Sep 10</h3>
+<div class="space-y-3">
+<!-- Transaction Card: Shopping (Swiped State) -->
+<div class="relative overflow-hidden rounded-2xl group">
+<!-- Background Action (Delete) -->
+<div class="absolute inset-0 bg-error-container flex justify-end items-center px-6">
+<span class="material-symbols-outlined text-on-error-container">delete</span>
+</div>
+<!-- Foreground Content -->
+<div class="glass-card relative z-10 flex items-center justify-between p-4 transition-transform duration-300 swipe-active">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Apple Store</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Shopping • 10:45 AM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface">-$1,299.00</span>
+</div>
+</div>
+</div>
+<!-- Transaction Card: Food -->
+<div class="glass-card flex items-center justify-between p-4 rounded-2xl hover:bg-surface-bright/40 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Starbucks</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Food • 08:20 AM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface">-$6.50</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Yesterday -->
+<div class="space-y-stack-gap">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest px-1">Yesterday, Sep 09</h3>
+<div class="space-y-3">
+<!-- Transaction Card: Transport -->
+<div class="glass-card flex items-center justify-between p-4 rounded-2xl hover:bg-surface-bright/40 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Uber</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Transport • 06:15 PM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface">-$24.80</span>
+</div>
+</div>
+<!-- Transaction Card: Shopping -->
+<div class="glass-card flex items-center justify-between p-4 rounded-2xl hover:bg-surface-bright/40 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">local_mall</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Zara</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Shopping • 02:30 PM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface">-$156.00</span>
+</div>
+</div>
+<!-- Transaction Card: Salary (Positive) -->
+<div class="glass-card flex items-center justify-between p-4 rounded-2xl hover:bg-surface-bright/40 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Monthly Salary</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Income • 09:00 AM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary-fixed">+$4,200.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Sep 08 -->
+<div class="space-y-stack-gap">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest px-1">Sep 08, 2023</h3>
+<div class="glass-card flex items-center justify-between p-4 rounded-2xl hover:bg-surface-bright/40 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">electric_bolt</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Utility Bill</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Bills • 11:15 AM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface">-$84.20</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8">
+<div class="bg-surface-container-high/60 backdrop-blur-2xl w-full flex justify-around items-center p-4 rounded-full border border-white/10 shadow-2xl">
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="bg-primary-fixed text-on-primary-fixed rounded-full p-3 shadow-[0_0_15px_rgba(213,238,115,0.5)] scale-110 duration-200">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+<button class="text-secondary p-3 hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<script>
+        // Micro-interaction for swipe feedback or search focus
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('ring-2', 'ring-primary-fixed/30');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('ring-2', 'ring-primary-fixed/30');
+            });
+        });
+
+        // Simple mock swipe toggle for demonstration
+        const swipedItem = document.querySelector('.swipe-active');
+        if(swipedItem) {
+            swipedItem.addEventListener('click', (e) => {
+                swipedItem.classList.toggle('swipe-active');
+                swipedItem.style.transform = swipedItem.classList.contains('swipe-active') ? 'translateX(-80px)' : 'translateX(0)';
+            });
+        }
+    </script>
+</body></html>

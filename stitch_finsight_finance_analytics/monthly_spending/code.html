@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinSight - Statistics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-glow {
+            filter: drop-shadow(0 0 8px rgba(187, 195, 255, 0.4));
+        }
+        .chart-glow-primary {
+            filter: drop-shadow(0 0 8px rgba(176, 212, 64, 0.4));
+        }
+        .glass-panel {
+            background: rgba(28, 33, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        body {
+            background-color: #0F1219;
+            color: #e3e4d3;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#34362b",
+                        "secondary-container": "#0231de",
+                        "surface-tint": "#b0d440",
+                        "on-secondary-fixed": "#000f5d",
+                        "on-surface": "#e3e4d3",
+                        "on-primary-fixed": "#161e00",
+                        "on-tertiary-fixed": "#3f0018",
+                        "on-secondary-container": "#b1bbff",
+                        "on-tertiary-container": "#c60159",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#383a2f",
+                        "surface-dim": "#12140b",
+                        "surface-container": "#1e2117",
+                        "tertiary-fixed": "#ffd9df",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "primary-fixed-dim": "#b0d440",
+                        "surface-container-high": "#292b20",
+                        "on-tertiary": "#66002a",
+                        "inverse-on-surface": "#2f3127",
+                        "surface-container-low": "#1a1d13",
+                        "surface-variant": "#34362b",
+                        "on-background": "#e3e4d3",
+                        "background": "#12140b",
+                        "primary-fixed": "#ccf15a",
+                        "on-error": "#690005",
+                        "on-primary": "#283500",
+                        "tertiary-fixed-dim": "#ffb1c1",
+                        "secondary": "#bbc3ff",
+                        "outline": "#8f937d",
+                        "surface": "#12140b",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0d0f06",
+                        "primary-container": "#ccf15a",
+                        "inverse-surface": "#e3e4d3",
+                        "secondary-fixed": "#dee0ff",
+                        "on-primary-container": "#566d00",
+                        "outline-variant": "#454936",
+                        "on-tertiary-fixed-variant": "#8f003f",
+                        "inverse-primary": "#516600",
+                        "primary": "#ffffff",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#001d93",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-surface-variant": "#c5c9b1",
+                        "on-secondary-fixed-variant": "#002ccd",
+                        "tertiary-container": "#ffd9df"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "card-gap": "16px",
+                        "container-padding-desktop": "40px",
+                        "container-padding-mobile": "20px",
+                        "gutter": "16px",
+                        "section-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "numeral-xl": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-md": ["Plus Jakarta Sans"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "numeral-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-lg text-on-background selection:bg-primary-fixed/30 pb-32">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-mobile py-4 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-variant/20 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back_ios</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-background">Statistics</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-variant/20 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-2 hover:bg-surface-variant/20 transition-colors rounded-full active:scale-95 duration-200 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-primary-fixed rounded-full border-2 border-background"></span>
+</button>
+</div>
+</header>
+<main class="mt-24 px-container-mobile max-w-2xl mx-auto space-y-8">
+<!-- Tab Switcher -->
+<div class="bg-surface-container-low p-1.5 rounded-2xl flex items-center shadow-inner">
+<button class="flex-1 py-2.5 font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:text-on-surface transition-all duration-300">Categories</button>
+<button class="flex-1 py-2.5 font-label-lg text-label-lg rounded-xl bg-surface-container-highest text-primary-fixed shadow-lg transition-all duration-300">Monthly Spending</button>
+</div>
+<!-- Summary Section -->
+<div class="space-y-2">
+<p class="font-label-lg text-label-lg text-on-surface-variant">Avg. monthly expenses</p>
+<div class="flex items-baseline justify-between">
+<h2 class="font-numeral-xl text-numeral-xl text-on-surface">$1560.00</h2>
+<div class="flex items-center gap-1.5 text-primary-fixed bg-primary-fixed/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-sm text-label-sm">$230 than last month</span>
+</div>
+</div>
+<div class="flex items-center gap-6 pt-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(187,195,255,0.4)]"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Income</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error shadow-[0_0_8px_rgba(255,180,171,0.4)]"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Expense</span>
+</div>
+</div>
+</div>
+<!-- High Fidelity Chart Area -->
+<div class="relative bg-surface-container rounded-3xl p-6 border border-white/5 overflow-hidden group">
+<div class="flex items-center justify-between mb-8">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Spending Velocity</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary-fixed transition-colors">more_horiz</span>
+</div>
+<div class="relative h-48 w-full">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-10">
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+</div>
+<!-- SVG Chart Paths -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Income Line (Secondary) -->
+<path class="text-secondary chart-glow opacity-40" d="M 0 60 Q 20 40 40 70 T 80 30 T 100 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Expense Line (Active) -->
+<path class="text-primary-fixed chart-glow-primary" d="M 0 80 Q 20 75 40 85 T 60 40 T 80 65 T 100 50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<!-- Highlight Point for August (x=60 in relative terms) -->
+<circle class="fill-primary-fixed shadow-xl" cx="60" cy="40" r="4"></circle>
+<line class="text-primary-fixed/30" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" x1="60" x2="60" y1="40" y2="100"></line>
+</svg>
+<!-- Tooltip Popup -->
+<div class="absolute top-0 left-[60%] -translate-x-1/2 -translate-y-8 glass-panel rounded-xl px-4 py-2 pointer-events-none group-hover:-translate-y-10 transition-transform duration-500 ease-out">
+<p class="font-label-sm text-label-sm text-on-surface whitespace-nowrap"><span class="text-secondary">Income: $4,200</span></p>
+<p class="font-label-sm text-label-sm text-primary-fixed whitespace-nowrap">Expenses: $1,560</p>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between mt-6 px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Jun</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Jul</span>
+<span class="font-label-sm text-label-sm text-primary-fixed font-bold">Aug</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sep</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nov</span>
+</div>
+</div>
+<!-- Time Range Selector -->
+<div class="flex flex-wrap items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+<button class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">7D</button>
+<button class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">1M</button>
+<button class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">3M</button>
+<button class="px-5 py-2 rounded-full font-label-lg text-label-lg bg-on-surface text-background font-bold shadow-md">6M</button>
+<button class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">1Y</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">tune</span>
+</button>
+</div>
+<!-- Insight Cards (Asymmetric Bento Grid) -->
+<div class="grid grid-cols-2 gap-4 pb-8">
+<div class="glass-panel p-5 rounded-3xl space-y-4 hover:scale-[1.02] transition-transform duration-300">
+<div class="w-10 h-10 rounded-2xl bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<p class="font-label-lg text-label-lg leading-relaxed text-on-surface">Your income peaked in <span class="text-secondary font-bold">August</span> at <span class="text-secondary font-bold">$4,200</span></p>
+</div>
+<div class="glass-panel p-5 rounded-3xl space-y-4 hover:scale-[1.02] transition-transform duration-300">
+<div class="w-10 h-10 rounded-2xl bg-primary-fixed/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed">savings</span>
+</div>
+<p class="font-label-lg text-label-lg leading-relaxed text-on-surface">You saved an average of <span class="text-primary-fixed font-bold">$4,120</span> per month</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-8 pt-4 bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-white/15 shadow-[0_-10px_40px_rgba(0,0,0,0.4)] rounded-t-3xl">
+<button class="text-on-surface-variant p-3 hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="bg-primary dark:bg-primary text-on-primary rounded-full p-3 shadow-[0_0_15px_rgba(176,212,64,0.4)] active:scale-90 duration-200">
+<span class="material-symbols-outlined">bar_chart</span>
+</button>
+<button class="text-on-surface-variant p-3 hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface-variant p-3 hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">add</span>
+</button>
+</nav>
+<script>
+        // Smooth entrance animation for the chart highlight
+        window.addEventListener('DOMContentLoaded', () => {
+            const chartPoint = document.querySelector('circle');
+            const tooltip = document.querySelector('.glass-panel.pointer-events-none');
+            
+            if(chartPoint) {
+                chartPoint.style.transition = 'all 1s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                chartPoint.style.transform = 'scale(0)';
+                setTimeout(() => {
+                    chartPoint.style.transform = 'scale(1.5)';
+                    setTimeout(() => chartPoint.style.transform = 'scale(1)', 400);
+                }, 500);
+            }
+        });
+    </script>
+</body></html>
